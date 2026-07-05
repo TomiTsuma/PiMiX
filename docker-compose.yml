@@ -1,0 +1,28 @@
+# =============================================================================
+# PiMiX in Docker (Windows-friendly)
+# =============================================================================
+# The project root is mounted read-write to /data (the container WORKDIR), so
+# ROOT output under output/ and datasets under datasets/ appear directly on the
+# host. Run tasks with the pimix.ps1 / pimix.bat wrappers, or directly, e.g.:
+#
+#   docker compose build
+#   docker compose run --rm --entrypoint bash pimix -lc "scripts/run_all.sh"
+#
+# No fixed entrypoint/command is set here; the wrappers supply `bash -lc "..."`
+# so behaviour is identical regardless of the base image's entrypoint.
+# =============================================================================
+services:
+  pimix:
+    build:
+      context: .
+      args:
+        APX_TAG: v3.2.0
+    image: pimix-allpix:local
+    working_dir: /data
+    volumes:
+      - .:/data
+    # Neutron _HP physics needs Geant4 neutron data. The Allpix Squared image
+    # ships Geant4 with datasets; if your tag does not, mount them and point
+    # G4NEUTRONHPDATA at the G4NDL directory, e.g.:
+    #   environment:
+    #     - G4NEUTRONHPDATA=/opt/geant4/data/G4NDL4.7

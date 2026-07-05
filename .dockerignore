@@ -1,0 +1,8 @@
+# Build context excludes -- keep the image build fast and avoid shipping data.
+output/
+datasets/*.npz
+**/__pycache__/
+*.pyc
+.git/
+.gitignore
+*.root
